@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>page4</title>  
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:90vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:url('./image/cd985c20b7d3487e3ba61021fe5edafd.jpg')center;
+}
+
+/* IMAGE CARD */
+.card{
+  position:relative;
+  width:400px;
+}
+
+/* background image */
+.card img{
+  width:100%;
+  display:block;
+}
+
+/* TEXT OVER IMAGE */
+.text{
+  position:absolute;
+  top:25%;
+  left:15%;
+  width:70%;
+  text-align:center;
+
+  font-family:'Playfair Display', serif;
+  font-size:17px;
+  line-height:1.7;
+  color:#000000;
+}
+
+/* heart (NOW BUTTON) */
+.heart{
+  margin-top:10px;
+  font-size:18px;
+  color:#ff4d6d;
+  animation:beat 1s infinite;
+  cursor:pointer;
+}
+
+.heart:active{
+  transform:scale(1.4);
+}
+
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+} 
+
+#sparkles{
+  width:50px; 
+  position:absolute;
+  top:23%;
+  left:69%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card"> 
+  <img src="./image/Yellow sparkles clus.png" alt="#" id="sparkles">
+
+  <!-- CARD IMAGE --> 
+  <img src="./image/download.png" alt="card">
+
+  <!-- TEXT -->
+  <div class="text"> 
+    your love.. <br>
+    the sun that warms me <br>
+    on days when everything feels cold. <br>
+    If love was a single poem<br>
+    your name would be its only word..<br>
+   in the garden of my heart,<br>
+   you are the most cherished bloom. <br>
+   you are the warm petch of sunlight <br>
+   myb soul keeps reaching for..
+
+
+    <!-- CLICKABLE HEART -->
+    <div class="heart" onclick="nextPage()">❤</div>
+  </div>
+</div>
+
+<!-- JS -->
+<script>
+function nextPage(){
+  window.location.href = "page5.html"; 
+}
+</script>
+
+</body>
+</html>

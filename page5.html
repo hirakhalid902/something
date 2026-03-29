@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>page5</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  /* 👉 APNI PIC YAHAN LAGAO */
+  background: url('./73ef12bc1cef1ab20d4302880f4db71a.jpg') center/cover no-repeat;
+
+  font-family: 'Poppins', sans-serif;
+}
+
+.box{
+  background: rgba(255,255,255,0.85);
+  padding:40px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 15px 40px rgba(0,0,0,0.2);
+  width:400px;
+  backdrop-filter: blur(10px);
+}
+
+.title{
+  font-family: 'Great Vibes', cursive;
+  font-size:30px;
+  color:#ff4d88;
+  margin-bottom:10px;
+}
+
+h2{
+  color:#ff4d88;
+  min-height:70px;
+  font-size:22px;
+}
+
+button{
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:16px;
+}
+
+#btn1{
+  background:#ff4d88;
+  color:white;
+}
+
+#btn2{
+  background:#ddd;
+  position:relative;
+}
+
+#next{
+  margin-top:15px;
+  background:black;
+  color:white;
+  display:none;
+}
+
+#answer{
+  margin-top:15px;
+  font-size:18px;
+  color:#ff4d88;
+} 
+img{
+    position:absolute;
+    top:-7vh;
+    left:-7vh;
+    width:150px;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+<img src="./image/Cartoon character ahmm.png" alt="#">
+
+  <div class="title">Just Us</div>
+
+  <h2 id="question"></h2>
+
+  <button id="btn1"></button>
+  <button id="btn2"></button>
+
+  <div id="answer"></div>
+  <button id="next">Next...</button>
+</div>
+
+<script>
+const data = [
+  { type:"fun", q:" who loves more? 💕" },
+
+  { type:"answer", q:"Who is more obsessed? 😏", ans:"No debate… YOU 😌❤️" },
+
+  { type:"fun", q:"Who misses more? 🥺" },
+
+  { type:"answer", q:"Who flirts more? 😉", ans:"YOU 😏🔥 always ready" },
+
+  { type:"fun", q:"Who started loving first? " },
+
+  { type:"answer", q:"Who is more cute? 😍", ans:"Okay this one... ME 😎" }, 
+
+  { type:"answer", q:"Who gets jealous faster? 😒", ans:"YOU in 0.2 seconds 😂🔥" },
+
+  { type:"answer", q:"Who is more dramatic? 🎭", ans:" YOU 🤭🔥 always drama king" },
+
+  { type:"answer", q:"Who starts fights but then gets cute? 😏", ans:"YOU again 😌" },
+
+  { type:"final" }
+];
+
+let i = 0;
+
+const q = document.getElementById("question");
+const btn1 = document.getElementById("btn1");
+const btn2 = document.getElementById("btn2");
+const ans = document.getElementById("answer");
+const next = document.getElementById("next");
+
+function resetButtons(){
+  btn2.style.position = "relative";
+  btn2.style.top = "0px";
+  btn2.style.left = "0px";
+}
+
+function loadQuestion(){
+  ans.innerHTML="";
+  next.style.display="none";
+  next.innerHTML="Next..."; // reset text
+  resetButtons();
+
+  const item = data[i];
+
+  btn1.style.display="inline-block";
+  btn2.style.display="inline-block";
+
+  if(item.type==="fun"){
+    q.innerHTML = item.q;
+
+    btn1.innerHTML="Mrs ";
+    btn2.innerHTML="Mr ";
+
+    btn2.onmouseover = () => {
+      btn2.style.position="absolute";
+      btn2.style.top=Math.random()*300+"px";
+      btn2.style.left=Math.random()*300+"px";
+    };
+
+    btn1.onclick = () => nextStep();
+  } 
+  else if(item.type==="answer"){
+    q.innerHTML = item.q;
+
+    btn1.innerHTML="Answer...";
+    btn2.style.display="none";
+
+    btn1.onclick = () => {
+      ans.innerHTML = item.ans;
+      next.style.display="inline-block";
+    };
+  } 
+  else {
+    q.innerHTML = "Result Time! 🎉";
+    btn1.style.display="none";
+    btn2.style.display="none";
+
+    ans.innerHTML = "You passed <br>Final result: hehehhe mrs wins ❤️";
+
+    //  FINAL BUTTON SHOW
+    next.style.display = "inline-block";
+    next.innerHTML = "Go Next 💖";
+  }
+}
+
+// NEXT BUTTON LOGIC
+next.onclick = () => {
+  if(i === data.length - 1){
+    window.location.href = "page6.html";
+  } else {
+    nextStep();
+  }
+};
+
+function nextStep(){
+  i++;
+  if(i < data.length){
+    loadQuestion();
+  }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

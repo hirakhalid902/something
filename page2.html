@@ -1,0 +1,104 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>page2</title>
+
+<style> 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#page2{
+  background: url('./page2back.jpg') center/cover no-repeat;
+  height: 100vh;
+ position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Center container */
+.container{
+  text-align: center;
+}
+
+/* Image */
+.image{
+  width: 400px;
+  transition: 0.3s ease;
+}
+
+/* Text + Button initially hidden */
+#text, #nextBtn {
+  display: none;
+}
+
+/* Button styling */
+#nextBtn {
+  padding: 10px 30px;
+  background: hotpink;
+  color: white;
+  border-radius: 20px;
+  border: none;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+#text{
+  margin-top: 15px;
+  font-size: 20px;
+  color: black;
+  text-decoration: underline;
+  font-style: italic;
+} 
+.bow {
+  width: 800px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  pointer-events: none; /* clicks block na kare */
+}
+</style>
+</head>
+
+<body>
+
+<div id="page2">
+  <div class="container">
+    
+    <img src="./image/c25913b246eb06c72e2d676755c3bd3d.jpg" 
+         class="image" 
+         id="toggleImage"> 
+    
+    <p id="text">flowers for you 🌸</p>
+    
+    <button id="nextBtn">surprise time 💖</button> 
+    <img src="./image/bow.png" class="bow" alt="bow">
+  </div>
+</div> 
+
+<script>
+const img = document.getElementById("toggleImage");
+const nextBtn = document.getElementById("nextBtn");
+const text = document.getElementById("text");
+
+img.addEventListener("click", () => {
+  img.src = "./image/flower.jpg";
+  img.style.width = "500px";
+
+  // show text + button
+  text.style.display = "block";
+  nextBtn.style.display = "inline-block";
+});
+
+nextBtn.addEventListener("click", () => {
+  window.location.href = "page3.html";
+});
+</script>
+
+</body>
+</html>
